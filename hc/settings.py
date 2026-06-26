@@ -105,6 +105,7 @@ INSTALLED_APPS = (
     "hc.integrations.call",
     "hc.integrations.discord",
     "hc.integrations.email",
+    "hc.integrations.flowtriq",
     "hc.integrations.github",
     "hc.integrations.googlechat",
     "hc.integrations.gotify",
@@ -338,6 +339,9 @@ APPRISE_ENABLED = envbool("APPRISE_ENABLED", "False")
 # Discord integration
 DISCORD_CLIENT_ID = os.getenv("DISCORD_CLIENT_ID")
 DISCORD_CLIENT_SECRET = envsecret("DISCORD_CLIENT_SECRET")
+
+# Flowtriq
+FLOWTRIQ_ENABLED = envbool("FLOWTRIQ_ENABLED", "True")
 
 # GitHub Issues
 GITHUB_CLIENT_ID = os.getenv("GITHUB_CLIENT_ID")

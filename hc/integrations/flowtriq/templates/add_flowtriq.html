@@ -1,0 +1,104 @@
+{% extends "base_project.html" %}
+{% load humanize static hc_extras %}
+
+{% block title %}Flowtriq Integration for {{ site_name }}{% endblock %}
+
+
+{% block content %}
+<div class="row">
+    <div class="col-sm-12">
+        <h1>Flowtriq</h1>
+
+        <p>
+            <a href="https://flowtriq.com">Flowtriq</a> is a DDoS detection
+            and traffic analytics platform. You can configure {{ site_name }}
+            to send alerts to Flowtriq when a check goes down or recovers.
+        </p>
+
+        <h2>Setup Guide</h2>
+
+        <div class="row ai-step">
+            <div class="col-sm-6">
+                <span class="step-no"></span>
+                <p>
+                    Log into your Flowtriq dashboard and navigate to
+                    <strong>Settings &rsaquo; Integrations &rsaquo; Webhooks</strong>.
+                    Create a new incoming webhook and copy the webhook URL.
+                </p>
+            </div>
+        </div>
+
+        <div class="row ai-step">
+            <div class="col-sm-6">
+                <span class="step-no"></span>
+                <p>
+                    If your Flowtriq webhook requires authentication,
+                    copy the API key from your Flowtriq dashboard.
+                </p>
+            </div>
+        </div>
+
+        <div class="row ai-step">
+            <div class="col-sm-6">
+                <span class="step-no"></span>
+                <p>
+                    Paste the webhook URL and API key (if applicable) in the
+                    form below. Save the integration, and you are done!
+                </p>
+            </div>
+        </div>
+
+        <h2>Integration Settings</h2>
+
+        <form method="post" class="form-horizontal">
+            {% csrf_token %}
+            <div class="form-group {{ form.url.css_classes }}">
+                <label for="webhook-url" class="col-sm-2 control-label">Webhook URL</label>
+                <div class="col-sm-10">
+                    <input
+                        id="webhook-url"
+                        type="text"
+                        class="form-control"
+                        name="url"
+                        placeholder="https://flowtriq.com/api/webhooks/..."
+                        value="{{ form.url.value|default:"" }}">
+
+                    {% if form.url.errors %}
+                    <div class="help-block">
+                        {{ form.url.errors|join:"" }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="form-group {{ form.api_key.css_classes }}">
+                <label for="api-key" class="col-sm-2 control-label">API Key</label>
+                <div class="col-sm-10">
+                    <input
+                        id="api-key"
+                        type="text"
+                        class="form-control"
+                        name="api_key"
+                        placeholder="optional"
+                        value="{{ form.api_key.value|default:"" }}">
+
+                    {% if form.api_key.errors %}
+                    <div class="help-block">
+                        {{ form.api_key.errors|join:"" }}
+                    </div>
+                    {% endif %}
+
+                    <span class="help-block">
+                        Optional. If provided, it will be sent as an
+                        <code>X-API-Key</code> header with each request.
+                    </span>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-10">
+                    <button type="submit" class="btn btn-primary">Save Integration</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
