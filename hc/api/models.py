@@ -49,6 +49,7 @@ TRANSPORTS: dict[str, tuple[str, type[transports.Transport] | str]] = {
     "call": ("Phone Call", "hc.integrations.call.transport.Call"),
     "discord": ("Discord", "hc.integrations.discord.transport.Discord"),
     "email": ("Email", "hc.integrations.email.transport.Email"),
+    "flowtriq": ("Flowtriq", "hc.integrations.flowtriq.transport.Flowtriq"),
     "github": ("GitHub", "hc.integrations.github.transport.GitHub"),
     "googlechat": ("Google Chat", "hc.integrations.googlechat.transport.GoogleChat"),
     "gotify": ("Gotify", "hc.integrations.gotify.transport.Gotify"),
@@ -931,6 +932,11 @@ class EmailConf(BaseModel):
         return super().model_validate_json(data)
 
 
+class FlowtriqConf(BaseModel):
+    url: str
+    api_key: str = ""
+
+
 class OpsgenieConf(BaseModel):
     key: str
     region: str
@@ -1299,6 +1305,11 @@ class Channel(models.Model):
     @property
     def email(self) -> EmailConf:
         return EmailConf.load(self.value)
+
+    @property
+    def flowtriq(self) -> FlowtriqConf:
+        assert self.kind == "flowtriq"
+        return FlowtriqConf.model_validate_json(self.value)
 
     @property
     def opsgenie(self) -> OpsgenieConf:

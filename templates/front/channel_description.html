@@ -74,6 +74,8 @@
     {% endwith %}
 {% elif ch.kind == "github" %}
     GitHub repo <span>{{ ch.github.repo }}</span>
+{% elif ch.kind == "flowtriq" %}
+    Flowtriq <span>{{ ch.flowtriq.url }}</span>
 {% elif ch.kind == "gotify" and ch.gotify.priority_display %}
     Gotify, {{ ch.gotify.priority_display }}
 {% else %}
